@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Code / PR Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "code_review_agent",
+      "type": "Agent",
+      "label": "Code Review Assistant",
+      "nodeCategory": "agent",
+      "agent_id": "699a2198738daf1ab82e84c0",
+      "agent_name": "Code Review Assistant",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Review Results",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "code_review_agent"
+    },
+    {
+      "source": "code_review_agent",
+      "target": "output_node"
+    }
+  ]
+}

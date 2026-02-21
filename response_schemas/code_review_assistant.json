@@ -1,0 +1,80 @@
+{
+  "agent_name": "Code Review Assistant",
+  "agent_id": "699a2198738daf1ab82e84c0",
+  "description": "A developer-focused Code Review Assistant that analyzes pull requests, code snippets, and diffs to detect code quality issues, security vulnerabilities, performance problems, and provides actionable inline suggestions with severity ratings.",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CodeReviewResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_issues": { "type": "number" },
+              "critical": { "type": "number" },
+              "high": { "type": "number" },
+              "medium": { "type": "number" },
+              "low": { "type": "number" },
+              "info": { "type": "number" },
+              "overall_quality_score": { "type": "number" },
+              "review_summary": { "type": "string" }
+            },
+            "required": ["total_issues", "critical", "high", "medium", "low", "info", "overall_quality_score", "review_summary"],
+            "additionalProperties": false
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "number" },
+                "severity": { "type": "string" },
+                "category": { "type": "string" },
+                "file": { "type": "string" },
+                "line": { "type": "string" },
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "suggestion": { "type": "string" },
+                "code_snippet": { "type": "string" }
+              },
+              "required": ["id", "severity", "category", "file", "line", "title", "description", "suggestion", "code_snippet"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["summary", "findings"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "summary": {
+      "total_issues": "number",
+      "critical": "number",
+      "high": "number",
+      "medium": "number",
+      "low": "number",
+      "info": "number",
+      "overall_quality_score": "number",
+      "review_summary": "string"
+    },
+    "findings": [
+      {
+        "id": "number",
+        "severity": "string",
+        "category": "string",
+        "file": "string",
+        "line": "string",
+        "title": "string",
+        "description": "string",
+        "suggestion": "string",
+        "code_snippet": "string"
+      }
+    ]
+  }
+}
